@@ -148,5 +148,5 @@ val routeMind = Project(
 
 <p>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg?v=33ca33f4"><img src="assets/languages-light.svg?v=8d297d1a" width="49%" alt="Most used languages in my public repos"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/streak-dark.svg?v=51bef1ba"><img src="assets/streak-light.svg?v=583ab3a6" width="49%" alt="Total contributions, current streak and longest streak"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/streak-dark.svg?v=ae14b964"><img src="assets/streak-light.svg?v=d842bf16" width="49%" alt="Total contributions, current streak and longest streak"></picture>
 </p>
