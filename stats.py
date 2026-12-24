@@ -1,5 +1,5 @@
 """Draws the language and streak cards. Needs the gh CLI signed in (or GH_TOKEN)."""
-import json,os,re,subprocess,datetime as D
+import json,os,re,subprocess,urllib.request,datetime as D
 USER='KehaChopra'
 def q(s): return json.loads(subprocess.run(['gh','api','graphql','-f','query='+s],capture_output=True,text=True,check=True).stdout)['data']['user']
 u=q('{user(login:"%s"){createdAt repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){nodes{languages(first:20){edges{size node{name color}}}}}}}'%USER)
@@ -11,12 +11,31 @@ for r in u['repositories']['nodes']:
         size[n]=size.get(n,0)+e['size']; col[n]=e['node']['color'] or '#888888'
 tot=sum(size.values()); top=sorted(size.items(),key=lambda x:-x[1])[:6]
 today=(D.datetime.now(D.timezone.utc)+D.timedelta(hours=5.5)).date(); days={}
-for y in range(int(u['createdAt'][:4]),today.year+1):
-    c=q('{user(login:"%s"){contributionsCollection(from:"%d-01-01T00:00:00Z",to:"%d-12-31T23:59:59Z"){contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}'%(USER,y,y))
-    for w in c['contributionsCollection']['contributionCalendar']['weeks']:
-        for d in w['contributionDays']:
-            dt=D.date.fromisoformat(d['date'])
-            if dt<=today: days[dt]=d['contributionCount']
+def graph(y):
+    """The same contribution graph visitors see on the profile, private work included once the owner shares it."""
+    url=f'https://github.com/users/{USER}/contributions?from={y}-01-01&to={y}-12-31'
+    page=urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'profile-stats'}),timeout=20).read().decode()
+    cells={}
+    for td in re.findall(r'<td[^>]*data-date[^>]*>',page):
+        cells[re.search(r'\bid="([^"]+)"',td)[1]]=D.date.fromisoformat(re.search(r'data-date="([^"]+)"',td)[1])
+    out={}
+    for i,n in re.findall(r'<tool-tip[^>]*\bfor="([^"]+)"[^>]*>\s*(No|[\d,]+) contribution',page):
+        out[cells[i]]=0 if n=='No' else int(n.replace(',',''))
+    head=int(re.search(r'([\d,]+)\s+contributions?\s+in\s+%d'%y,page)[1].replace(',',''))
+    if sum(out.values())!=head: raise ValueError(f'{y}: days add up to {sum(out.values())}, page says {head}')
+    return out
+try:
+    for y in range(int(u['createdAt'][:4]),today.year+1):
+        days.update({d:n for d,n in graph(y).items() if d<=today})
+    print('source: profile graph')
+except Exception as e:
+    print('source: API, because',repr(e)); days={}
+    for y in range(int(u['createdAt'][:4]),today.year+1):
+        c=q('{user(login:"%s"){contributionsCollection(from:"%d-01-01T00:00:00Z",to:"%d-12-31T23:59:59Z"){contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}'%(USER,y,y))
+        for w in c['contributionsCollection']['contributionCalendar']['weeks']:
+            for d in w['contributionDays']:
+                dt=D.date.fromisoformat(d['date'])
+                if dt<=today: days[dt]=d['contributionCount']
 total=sum(days.values()); one=D.timedelta(1)
 best=(0,None,None); run=0
 for d in sorted(days):
