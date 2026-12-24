@@ -87,8 +87,13 @@ for n,v in {'light':('#FFFFFF','#1B1B1F','#5C5F66','#7F52FF','#D9DBE0'),'dark':(
     open(f'assets/hero-{n}.svg','w').write(h)
 draw('light','#FFFFFF','#D9DBE0','#1B1B1F','#5C5F66','#7F52FF'); draw('dark','#0D1117','#30363D','#E6EDF3','#9198A1','#B599FF')
 print("merged seen",seen,"shown",merged); print(total,cur,best,[(n,round(100*v/tot,1)) for n,v in top])
-# Give each image a new address whenever it changes, so browsers do not keep showing an old one.
-import hashlib
+# GitHub caches images by file name, so a changed image gets a new name and the README points to it.
+import glob,hashlib
 readme=open('README.md').read()
-def stamp(m): return m[1]+'?v='+hashlib.sha256(open(m[1],'rb').read()).hexdigest()[:8]
-open('README.md','w').write(re.sub(r'(assets/[\w-]+\.svg)(?:\?v=\w+)?',stamp,readme))
+for n in ('hero','languages','streak'):
+    for theme in ('light','dark'):
+        p=f'assets/{n}-{theme}'; new=f"{p}-{hashlib.sha256(open(p+'.svg','rb').read()).hexdigest()[:8]}.svg"
+        for old in glob.glob(p+'-*.svg'): os.remove(old)
+        os.replace(p+'.svg',new)
+        readme=re.sub(re.escape(p)+r'(?:-[0-9a-f]{8})?\.svg(?:\?v=\w+)?',new,readme)
+open('README.md','w').write(readme)
