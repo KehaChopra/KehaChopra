@@ -59,7 +59,7 @@ for i,l in enumerate(lines):
     b+=f'<text x="58" y="{y}" font-size="14" fill="@GREY" text-anchor="end" style="{M}">{i+1}</text><clipPath id="c{i}"><rect class="w" x="78" y="{y-20}" width="790" height="28" style="animation-duration:{dur:.2f}s;animation-delay:{clock:.2f}s;animation-timing-function:steps({max(n,1)})"/></clipPath><g clip-path="url(#c{i})"><text x="82" y="{y}" font-size="17" fill="@INK" xml:space="preserve" style="{M}">{l}</text></g>'
     clock+=dur
 b+=f'<rect class="k" x="98" y="{80+(len(lines)-1)*30-15}" width="9" height="19" fill="@ACC" style="animation-delay:{clock:.2f}s"/>'
-css='@keyframes w{from{width:0}}@keyframes k{0%,49%{opacity:1}50%,100%{opacity:0}}.w{animation:w linear both}.k{animation:k 1.1s infinite both}@media (prefers-reduced-motion:reduce){.w,.k{animation:none}}'
+css='@keyframes w{from{width:0}}@keyframes k{0%,49%{opacity:1}50%,100%{opacity:0}}.w{animation:w linear both}.k{opacity:0;animation:k 1.1s infinite}@media (prefers-reduced-motion:reduce){.w,.k{animation:none}.k{opacity:1}}'
 A=f"Kotlin code: Keha Chopra studies Computer Engineering at Thapar Institute, builds apps and websites, 2nd at BIOS 2026, Snapdragon finalist, {merged} merged pull requests, next open source"
 hero=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 {H}" width="880" height="{H}" role="img" aria-label="{A}"><style>{css}</style>{b}</svg>'
 for n,v in {'light':('#FFFFFF','#1B1B1F','#5C5F66','#7F52FF','#D9DBE0'),'dark':('#0D1117','#E6EDF3','#9198A1','#B599FF','#30363D')}.items():
