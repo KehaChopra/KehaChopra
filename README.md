@@ -1,20 +1,119 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="100%" alt="Keha Chopra builds apps and websites with Kotlin and React"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="100%" alt="Keha Chopra: Computer Engineering at Thapar Institute, builds apps and websites"></picture>
 
-<p>Hi, I'm Keha, a third-year Computer Engineering student at Thapar Institute. I build Android apps and websites, and I interned at Humble Solutions, working on an eldercare platform. Right now I'm getting into open source. You can find me on <a href="https://linkedin.com/in/KehaChopra">LinkedIn</a>.</p>
+Hi, I'm Keha. I'm in my third year of Computer Engineering at Thapar Institute, and I like building things people can open and use, on a phone or in a browser. I'm now getting into open source and looking for a summer 2027 internship. Say hello on [LinkedIn](https://linkedin.com/in/KehaChopra).
 
-<h2>Things I've built</h2>
+## Things I've built
 
-<p><b>Humble Progress</b><br>A work app for Android and iOS that keeps projects, team chat and finances in one place.<br><sub>Kotlin Multiplatform, Compose, Firebase. Private repo.</sub></p>
+Click a project to open it.
 
-<p><b><a href="https://github.com/tarushmohindru/snapdragon_hack">FormFusion</a></b><br>Two phones watch your workout and build a live 3D skeleton to check your form. Built with a team, finalist at the Qualcomm Snapdragon Hackathon.<br><sub>Kotlin, RTMPose, WebSocket</sub></p>
+<details open>
+<summary><b>Humble Progress</b>: A work app for Android and iOS</summary>
+<br>
 
-<p><b><a href="https://github.com/PARTHDESHMUKH2005/Athena">Athena</a></b><br>Ask questions about a document and see what every answer cost. Built with a team, second place in the FORGE track at BIOS 2026.<br><sub>TypeScript, React, Cloudflare Workers</sub></p>
+```kotlin
+val humbleProgress = Project(
+    builtWith = listOf("Kotlin Multiplatform", "Compose", "Firebase"),
+    runsOn = listOf("Android", "iOS")
+)
+```
 
-<p><b><a href="https://github.com/KehaChopra/SmartCart">SmartCart</a></b><br>Pair your phone with a shopping cart, see items as they are scanned, and pay without a billing queue.<br><sub>Kotlin, Compose, Firebase, Raspberry Pi</sub></p>
+- Projects, milestones, documents and expenses, each in its own tab
+- Team chat with attachments and push notifications
+- People see different screens depending on their role, including a separate area for clients
 
-<p><b><a href="https://github.com/KehaChopra/PeerHelp">PeerHelp</a></b><br>A place for students to post doubts and get answers from other students. In progress.<br><sub>TypeScript, Express, PostgreSQL</sub></p>
+The code is private for now.
 
-<h2>Languages and frameworks</h2>
+</details>
+
+<details>
+<summary><b>FormFusion</b>: Two phones that check your workout form</summary>
+<br>
+
+```kotlin
+val formFusion = Project(
+    builtWith = listOf("Kotlin", "RTMPose", "RTMDet", "WebSocket"),
+    runsOn = listOf("Android", "Web")
+)
+```
+
+- Tracks 133 body points on the phone itself, in real time
+- Combines both phones into one live 3D skeleton, with rep counting and form feedback
+- Built with a team. Finalist at the Qualcomm Snapdragon Hackathon
+
+[See the code](https://github.com/tarushmohindru/snapdragon_hack)
+
+</details>
+
+<details>
+<summary><b>Athena</b>: Document answers that show their cost</summary>
+<br>
+
+```kotlin
+val athena = Project(
+    builtWith = listOf("TypeScript", "React", "Hono", "Cloudflare Workers"),
+    runsOn = listOf("Web")
+)
+```
+
+- Every answer comes with its price and a signed receipt
+- Sends only the pages that matter, which cut cost by 40% on our 20-page test contract
+- Built with a team. Second place, FORGE track, BIOS 2026 (<a href="https://athena.athawaleharshdeep.workers.dev">try it live</a>)
+
+[See the code](https://github.com/PARTHDESHMUKH2005/Athena)
+
+</details>
+
+<details>
+<summary><b>SmartCart</b>: Shopping without the billing queue</summary>
+<br>
+
+```kotlin
+val smartCart = Project(
+    builtWith = listOf("Kotlin", "Compose", "Firebase", "Raspberry Pi"),
+    runsOn = listOf("Android")
+)
+```
+
+- Scan a QR code to pair your phone with a cart
+- Items show up on your phone as the cart scans them
+- Pay in the app with Razorpay, verified on the server
+
+[See the code](https://github.com/KehaChopra/SmartCart)
+
+</details>
+
+<details>
+<summary><b>RouteMind</b>: A planner for daily deliveries</summary>
+<br>
+
+```kotlin
+val routeMind = Project(
+    builtWith = listOf("TypeScript", "React", "Python"),
+    runsOn = listOf("Web")
+)
+```
+
+- Plans vehicles, stops and arrival times from the day's orders
+- Plans again when a delivery is delayed
+- Separate views for the business, drivers and customers
+
+[See the code](https://github.com/KehaChopra/RouteMind)
+
+</details>
+
+## Background
+
+- **Software Development Intern, Humble Solutions** (June to September 2026): built the HR and admin web portals for an eldercare platform, plus Kotlin Multiplatform apps for Android and iOS.
+- **Core Member, Google Developer Groups on Campus** (July 2025 to August 2026): taught a 3-hour workshop to more than 40 students and led technical interviews for the core team.
+- **B.E. in Computer Engineering, Thapar Institute** (2024 to 2028).
+
+## Achievements
+
+- **Second place, FORGE track, BIOS 2026**, for Athena
+- **Finalist, Qualcomm Snapdragon Hackathon 2026**, for FormFusion
+- **JPMorgan Chase software engineering simulation** on Forage, completed July 2026
+
+## Languages and frameworks
 
 <p>
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Kotlin-21262D?style=flat&amp;logo=kotlin&amp;logoColor=7F52FF"><img src="https://img.shields.io/badge/Kotlin-F1F2F4?style=flat&amp;logo=kotlin&amp;logoColor=7F52FF" height="26" alt="Kotlin"></picture>
@@ -32,7 +131,7 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Hono-21262D?style=flat&amp;logo=hono&amp;logoColor=E36002"><img src="https://img.shields.io/badge/Hono-F1F2F4?style=flat&amp;logo=hono&amp;logoColor=E36002" height="26" alt="Hono"></picture>
 </p>
 
-<h2>Technologies and databases</h2>
+## Technologies and databases
 
 <p>
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Node.js-21262D?style=flat&amp;logo=nodedotjs&amp;logoColor=5FA04E"><img src="https://img.shields.io/badge/Node.js-F1F2F4?style=flat&amp;logo=nodedotjs&amp;logoColor=5FA04E" height="26" alt="Node.js"></picture>
@@ -45,7 +144,7 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Postman-21262D?style=flat&amp;logo=postman&amp;logoColor=FF6C37"><img src="https://img.shields.io/badge/Postman-F1F2F4?style=flat&amp;logo=postman&amp;logoColor=FF6C37" height="26" alt="Postman"></picture>
 </p>
 
-<h2>GitHub analytics</h2>
+## GitHub analytics
 
 <p>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg"><img src="assets/languages-light.svg" width="49%" alt="Most used languages in my public repos"></picture>

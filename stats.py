@@ -1,5 +1,5 @@
 """Draws the language and streak cards. Needs the gh CLI signed in (or GH_TOKEN)."""
-import json,subprocess,datetime as D
+import json,os,re,subprocess,datetime as D
 USER='KehaChopra'
 def q(s): return json.loads(subprocess.run(['gh','api','graphql','-f','query='+s],capture_output=True,text=True,check=True).stdout)['data']['user']
 u=q('{user(login:"%s"){createdAt repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){nodes{languages(first:20){edges{size node{name color}}}}}}}'%USER)
@@ -42,5 +42,29 @@ def draw(name,bg,line,ink,grey,acc):
     b+=f'<circle cx="215" cy="95" r="38" fill="none" stroke="{acc}" stroke-width="5"/>'+t(215,105,cur,30,ink,700,'middle')+t(215,158,'Current streak',14,acc,700,'middle')+t(215,178,'days',12,grey,400,'middle')
     b+=t(357,106,best[0],30,ink,700,'middle')+t(357,138,'Longest streak',14,ink,400,'middle')+t(357,160,span(best[1],best[2]) if best[0] else '',12,grey,400,'middle')
     save('streak',f'{total} contributions, current streak {cur} days, longest streak {best[0]} days',b)
+# Merged pull requests. The daily run may not see private repos, so keep the highest count seen.
+seen=q('{user(login:"%s"){pullRequests(states:MERGED){totalCount}}}'%USER)['pullRequests']['totalCount']
+last=json.load(open('stats.json'))['mergedPRs'] if os.path.exists('stats.json') else 0
+merged=max(seen,last); json.dump({'mergedPRs':merged},open('stats.json','w'))
+M="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
+def c(s): return f'<tspan fill="@ACC">{s}</tspan>'
+q=lambda s:c('"'+s+'"')
+lines=[c('@Composable'),c('fun')+' Keha() {','  Profile(','    name = '+q('Keha Chopra')+',','    studies = '+q('Computer Engineering, Thapar Institute')+',','    builds = '+q('Apps and websites')+',','    with = listOf('+', '.join(map(q,['Kotlin','Compose','React','Node.js']))+'),','    wins = listOf('+q('2nd at BIOS 2026')+', '+q('Snapdragon finalist')+'),','    mergedPRs = '+c(merged)+',','    next = '+q('Open source'),'  )','}']
+plain=[re.sub('<[^>]+>','',l) for l in lines]
+H=70+len(lines)*30+22
+b=f'<rect x=".5" y=".5" width="879" height="{H-1}" rx="12" fill="@BG" stroke="@LINE"/><text x="36" y="42" font-size="14" fill="@GREY" style="{M}">Keha.kt</text>'
+clock=.2
+for i,l in enumerate(lines):
+    y=80+i*30; n=len(plain[i]); dur=max(.12,n*.016)
+    b+=f'<text x="58" y="{y}" font-size="14" fill="@GREY" text-anchor="end" style="{M}">{i+1}</text><clipPath id="c{i}"><rect class="w" x="78" y="{y-20}" width="790" height="28" style="animation-duration:{dur:.2f}s;animation-delay:{clock:.2f}s;animation-timing-function:steps({max(n,1)})"/></clipPath><g clip-path="url(#c{i})"><text x="82" y="{y}" font-size="17" fill="@INK" xml:space="preserve" style="{M}">{l}</text></g>'
+    clock+=dur
+b+=f'<rect class="k" x="98" y="{80+(len(lines)-1)*30-15}" width="9" height="19" fill="@ACC" style="animation-delay:{clock:.2f}s"/>'
+css='@keyframes w{from{width:0}}@keyframes k{0%,49%{opacity:1}50%,100%{opacity:0}}.w{animation:w linear both}.k{animation:k 1.1s infinite both}@media (prefers-reduced-motion:reduce){.w,.k{animation:none}}'
+A=f"Kotlin code: Keha Chopra studies Computer Engineering at Thapar Institute, builds apps and websites, 2nd at BIOS 2026, Snapdragon finalist, {merged} merged pull requests, next open source"
+hero=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 {H}" width="880" height="{H}" role="img" aria-label="{A}"><style>{css}</style>{b}</svg>'
+for n,v in {'light':('#FFFFFF','#1B1B1F','#5C5F66','#7F52FF','#D9DBE0'),'dark':('#0D1117','#E6EDF3','#9198A1','#B599FF','#30363D')}.items():
+    h=hero
+    for k,x in zip(('@BG','@INK','@GREY','@ACC','@LINE'),v): h=h.replace(k,x)
+    open(f'assets/hero-{n}.svg','w').write(h)
 draw('light','#FFFFFF','#D9DBE0','#1B1B1F','#5C5F66','#7F52FF'); draw('dark','#0D1117','#30363D','#E6EDF3','#9198A1','#B599FF')
-print(total,cur,best,[(n,round(100*v/tot,1)) for n,v in top])
+print("merged seen",seen,"shown",merged); print(total,cur,best,[(n,round(100*v/tot,1)) for n,v in top])
