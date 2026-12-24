@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="100%" alt="Keha Chopra: Computer Engineering at Thapar Institute, builds apps and websites"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg?v=cada308c"><img src="assets/hero-light.svg?v=1b72f821" width="100%" alt="Keha Chopra: Computer Engineering at Thapar Institute, builds apps and websites"></picture>
 
 Hi, I'm Keha. I'm in my third year of Computer Engineering at Thapar Institute, and I like building things people can open and use, on a phone or in a browser. I'm now getting into open source and looking for a summer 2027 internship. Say hello on [LinkedIn](https://linkedin.com/in/KehaChopra).
 
@@ -147,6 +147,6 @@ val routeMind = Project(
 ## GitHub analytics
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg"><img src="assets/languages-light.svg" width="49%" alt="Most used languages in my public repos"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/streak-dark.svg"><img src="assets/streak-light.svg" width="49%" alt="Total contributions, current streak and longest streak"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg?v=33ca33f4"><img src="assets/languages-light.svg?v=8d297d1a" width="49%" alt="Most used languages in my public repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/streak-dark.svg?v=51bef1ba"><img src="assets/streak-light.svg?v=583ab3a6" width="49%" alt="Total contributions, current streak and longest streak"></picture>
 </p>
