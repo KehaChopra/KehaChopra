@@ -88,13 +88,13 @@ for n,v in {'light':('#FFFFFF','#1B1B1F','#5C5F66','#7F52FF','#D9DBE0'),'dark':(
 draw('light','#FFFFFF','#D9DBE0','#1B1B1F','#5C5F66','#7F52FF'); draw('dark','#0D1117','#30363D','#E6EDF3','#9198A1','#B599FF')
 print("merged seen",seen,"shown",merged); print(total,cur,best,[(n,round(100*v/tot,1)) for n,v in top])
 # GitHub caches images by file name, so a changed image gets a new name and the README points to it.
-import glob,hashlib
+import glob,hashlib,shutil
 readme=open('README.md').read()
 before=set(re.findall(r'assets/[\w-]+\.svg',readme))  # kept for one more update, for pages GitHub still has cached
 for n in ('hero','languages','streak'):
     for theme in ('light','dark'):
         p=f'assets/{n}-{theme}'; new=f"{p}-{hashlib.sha256(open(p+'.svg','rb').read()).hexdigest()[:8]}.svg"
-        os.replace(p+'.svg',new)
+        shutil.copy(p+'.svg',new); before.add(p+'.svg')  # the plain name always works too
         readme=re.sub(re.escape(p)+r'(?:-[0-9a-f]{8})?\.svg(?:\?v=\w+)?',new,readme)
 open('README.md','w').write(readme)
 after=set(re.findall(r'assets/[\w-]+\.svg',readme))
