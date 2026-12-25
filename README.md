@@ -147,6 +147,6 @@ val routeMind = Project(
 ## GitHub analytics
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark-33ca33f4.svg"><img src="assets/languages-light-8d297d1a.svg" width="49%" alt="Most used languages in my public repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark-0e32dc06.svg"><img src="assets/languages-light-01e1fdf2.svg" width="49%" alt="Most used languages in my public repos"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/streak-dark-04991150.svg"><img src="assets/streak-light-bb7d2e14.svg" width="49%" alt="Total contributions, current streak and longest streak"></picture>
 </p>
